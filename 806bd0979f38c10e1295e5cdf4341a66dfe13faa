@@ -22,6 +22,30 @@
       },
       "revId": "806bd0979f38c10e1295e5cdf4341a66dfe13faa",
       "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e67a29af_fa175e7f",
+        "filename": "src/main/java/com/gerritforge/gerrit/plugins/bsl/LicenseCheck.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1019121
+      },
+      "writtenOn": "2026-12-01T19:20:42Z",
+      "side": 1,
+      "message": "Done. Note it needed dropping the quiet mode of licenseExpiryByPlugin(): both lookups now report errors and log the same way, so the license log lines show up once more per metric refresh (admin login and daily).",
+      "parentUuid": "d1dfcbac_61c2161e",
+      "range": {
+        "startLine": 21,
+        "startChar": 2,
+        "endLine": 21,
+        "endChar": 40
+      },
+      "revId": "806bd0979f38c10e1295e5cdf4341a66dfe13faa",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
     }
   ]
 }
