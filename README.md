@@ -23,6 +23,26 @@ BSL is a "source-available" license that balances the collaborative benefits of
 * **Commercial Support:** If your intended use case exceeds the scope of the **Additional Use Grant**
   and you require a commercial license, please reach out to [GerritForge Sales](https://gerritforge.com/contact).
 
+## 📈 Metrics
+
+Every plugin that includes this library and has a valid BSL license exposes the metric:
+
+* `plugins/<plugin-name>/bsl_license/days_to_expiry`: number of whole days left before the BSL
+  license of the plugin expires; `0` means that the license expires in less than 24 hours.
+
+The `plugins/<plugin-name>/` prefix is the Gerrit default for the metrics of a plugin and can be
+different for the plugins that define their own metrics prefix.
+
+The metric is exposed only while the plugin has a valid license: a plugin with an expired or
+missing license prevents export of license metrics.
+
+The license is looked up when the plugin is loaded, when a Gerrit administrator logs in, when
+the license expires and at least once a day. A renewed license is therefore reflected in the metric
+within 24 hours, or right after the login of an administrator.
+
+The BSL plugin metric is available only when Gerrit loads the plugin or any of its modules.
+When the BSL plugin is unloaded or its modules unregistered, the license metric is removed.
+
 ## 🛠️ How to Build
 
 This plugin must be built from within the Gerrit Code Review source tree. 
