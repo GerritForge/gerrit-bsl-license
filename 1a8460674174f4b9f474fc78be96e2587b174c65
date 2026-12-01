@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "648a7828_79c1c596",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1020677
+      },
+      "writtenOn": "2026-12-01T18:34:51Z",
+      "side": 1,
+      "message": "```suggestion\nEvery plugin, including this library, that has a valid BSL license\nexposes the plugins/\u003cplugin-name\u003e/bsl_license/days_to_expiry metric\n```\n\nIs this what you meant?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 7
+      },
+      "revId": "1a8460674174f4b9f474fc78be96e2587b174c65",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8260d434_c93c6221",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1020677
+      },
+      "writtenOn": "2026-12-01T18:34:51Z",
+      "side": 1,
+      "message": "If there is no metric if the licence expired, how are users notified that their licence expired?",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 44
+      },
+      "revId": "1a8460674174f4b9f474fc78be96e2587b174c65",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
+    }
+  ]
+}
