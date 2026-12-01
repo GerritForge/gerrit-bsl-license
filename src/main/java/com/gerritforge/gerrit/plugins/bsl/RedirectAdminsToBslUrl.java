@@ -117,7 +117,7 @@ public class RedirectAdminsToBslUrl implements WebLoginListener {
     return pluginContext.get().getClass().getName().equals(REDIRECT_ADMINS_TO_BSL_CLASS_NAME);
   }
 
-  private static boolean isLoginRedirect(HttpServletResponse response) {
+  static boolean isLoginRedirect(HttpServletResponse response) {
     int responseStatus = response.getStatus();
     return responseStatus == SC_MOVED_TEMPORARILY || responseStatus == SC_MOVED_PERMANENTLY;
   }

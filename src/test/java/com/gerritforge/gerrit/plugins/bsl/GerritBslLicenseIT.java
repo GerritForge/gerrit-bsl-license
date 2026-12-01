@@ -27,6 +27,7 @@ import com.google.gerrit.acceptance.NoHttpd;
 import com.google.gerrit.acceptance.RestResponse;
 import com.google.gerrit.acceptance.TestPlugin;
 import com.google.gerrit.acceptance.config.GerritConfig;
+import com.google.gerrit.server.git.WorkQueue;
 import com.google.inject.AbstractModule;
 import com.google.inject.Key;
 import com.google.inject.TypeLiteral;
@@ -75,6 +76,7 @@ public class GerritBslLicenseIT extends LightweightPluginDaemonTest {
     @Override
     protected void configure() {
       configureRedirectOnLogin();
+      configureLicenseExpiryMetric();
       bind(Instant.class).annotatedWith(InstantNow.class).toProvider(instantNow::get);
       bind(Key.get(new TypeLiteral<Consumer<String>>() {}).withAnnotation(ErrorConsumer.class))
           .toInstance(licenseError::add);
@@ -189,6 +191,7 @@ public class GerritBslLicenseIT extends LightweightPluginDaemonTest {
     assertThat(Arrays.asList(params.get("plugin").split(",")))
         .containsExactly("gerrit-bsl-license", LIB_MODULE_COMPONENT_NAME);
     assertThat(params.get("returnURL")).doesNotContain(RedirectAdminsToBslUrl.BSL_BASE_URL);
+    assertLicenseExpiryMetricRefreshIsScheduledFor("gerrit-bsl-license", LIB_MODULE_COMPONENT_NAME);
   }
 
   @Test
@@ -201,6 +204,25 @@ public class GerritBslLicenseIT extends LightweightPluginDaemonTest {
     AdHocPluginHackForLibModule pluginHackForLibModule =
         server.getTestInjector().getInstance(AdHocPluginHackForLibModule.class);
     assertThat(pluginHackForLibModule.webLoginListeners).isNull();
+    assertLicenseExpiryMetricRefreshIsScheduledFor(LIB_MODULE_COMPONENT_NAME);
+  }
+
+  private void assertLicenseExpiryMetricRefreshIsScheduledFor(String... components) {
+    List<String> queuedTasks =
+        server.getTestInjector().getInstance(WorkQueue.class).getTasks().stream()
+            .map(Object::toString)
+            .filter(task -> task.contains(LicenseExpiryMetric.METRIC_NAME))
+            .distinct()
+            .collect(Collectors.toList());
+    assertThat(queuedTasks)
+        .containsExactlyElementsIn(
+            Arrays.stream(components)
+                .map(
+                    component ->
+                        String.format(
+                            "[BSL License] Refresh %s of %s",
+                            LicenseExpiryMetric.METRIC_NAME, component))
+                .collect(Collectors.toList()));
   }
 
   private RestResponse loginAsAdmin() throws Exception {
