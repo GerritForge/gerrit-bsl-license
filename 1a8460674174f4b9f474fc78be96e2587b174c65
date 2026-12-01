@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e2497441_41282c32",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1019121
+      },
+      "writtenOn": "2026-12-01T19:33:34Z",
+      "side": 1,
+      "message": "Not quite: the library is not a plugin on its own, the metric is exposed by each plugin that bundles it. Reworded to \"Every plugin that bundles this library and has a valid BSL license\".",
+      "parentUuid": "648a7828_79c1c596",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 7
+      },
+      "revId": "1a8460674174f4b9f474fc78be96e2587b174c65",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8260d434_c93c6221",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -37,6 +61,30 @@
       "writtenOn": "2026-12-01T18:34:51Z",
       "side": 1,
       "message": "If there is no metric if the licence expired, how are users notified that their licence expired?",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 44
+      },
+      "revId": "1a8460674174f4b9f474fc78be96e2587b174c65",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86a48c79_93066165",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1019121
+      },
+      "writtenOn": "2026-12-01T19:33:34Z",
+      "side": 1,
+      "message": "1. Before the expiry: the metric is meant for alerting, e.g. on `days_to_expiry \u003c 30`.\n2. At the expiry: the metric disappears, so an `absent(...)` alert on it fires, and the log says:\n   ```\n   WARN  com.gerritforge.gerrit.plugins.bsl.LicenseExpiryMetric : [BSL License] The license of ai-review-agent-provider is expired or missing: removed the metric bsl_license/days_to_expiry\n   ```\n3. After the expiry: administrators are redirected to the BSL license page when they log in, and the rejected certificate is logged on every license lookup (plugin start, administrator login and once a day).",
+      "parentUuid": "8260d434_c93c6221",
       "range": {
         "startLine": 15,
         "startChar": 0,
