@@ -12,9 +12,27 @@
 package com.gerritforge.gerrit.plugins.bsl;
 
 import com.google.inject.ImplementedBy;
+import java.time.Instant;
+import java.util.Map;
 import java.util.Set;
 
 @ImplementedBy(X509LicenseCheck.class)
 interface LicenseCheck {
-  Set<String> pluginsWithValidLicense();
+  /**
+   * Returns the plugins that currently have a valid license.
+   *
+   * @deprecated use the keys of {@link #licenseExpiryByPlugin()} instead
+   */
+  @Deprecated
+  default Set<String> pluginsWithValidLicense() {
+    return licenseExpiryByPlugin().keySet();
+  }
+
+  /**
+   * Returns the expiry date of the license of every plugin that currently has a valid one.
+   *
+   * @return lowercase plugin name to the latest expiry date among its valid certificates; plugins
+   *     with an expired or missing license are absent
+   */
+  Map<String, Instant> licenseExpiryByPlugin();
 }

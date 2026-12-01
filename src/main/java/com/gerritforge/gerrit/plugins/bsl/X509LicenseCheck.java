@@ -11,8 +11,9 @@
 
 package com.gerritforge.gerrit.plugins.bsl;
 
+import com.google.common.annotations.VisibleForTesting;
 import com.google.common.base.Strings;
-import com.google.common.collect.ImmutableSet;
+import com.google.common.collect.ImmutableMap;
 import com.google.common.flogger.FluentLogger;
 import com.google.gerrit.server.config.CanonicalWebUrl;
 import com.google.inject.AbstractModule;
@@ -41,10 +42,14 @@ import java.security.cert.X509Certificate;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.Collection;
+import java.util.Comparator;
 import java.util.Date;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Set;
+import java.util.function.BinaryOperator;
 import java.util.function.Consumer;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -103,13 +108,13 @@ class X509LicenseCheck implements LicenseCheck {
   }
 
   @Override
-  public Set<String> pluginsWithValidLicense() {
-    ImmutableSet.Builder<String> licensedPluginsBuilder = ImmutableSet.builder();
+  public Map<String, Instant> licenseExpiryByPlugin() {
+    Map<String, Instant> expiryByPlugin = new LinkedHashMap<>();
 
     File licenseFile = bslLicensePath.toFile();
     if (!licenseFile.exists()) {
       errorConsumer.accept(NO_LICENSED_BSL_PLUGINS_MSG);
-      return NO_LICENSED_BSL_PLUGINS;
+      return ImmutableMap.of();
     }
 
     String canonicalWebUrl =
@@ -118,7 +123,7 @@ class X509LicenseCheck implements LicenseCheck {
     if (canonicalWebUrl.isEmpty()) {
       errorConsumer.accept(LICENSED_BSL_PLUGINS_EMPTY_CANONICAL_WEB_URL);
       logger.atWarning().log(LICENSED_BSL_PLUGINS_EMPTY_CANONICAL_WEB_URL);
-      return NO_LICENSED_BSL_PLUGINS;
+      return ImmutableMap.of();
     }
 
     try (FileInputStream bundleStream = new FileInputStream(licenseFile);
@@ -183,14 +188,22 @@ class X509LicenseCheck implements LicenseCheck {
         logger.atInfo().log(
             "[BSL License] X.509 Certificate %s for plugins %s is valid and has %d days left",
             x509CertName, licensedPlugins, numberOfDaysToExpire);
-        licensedPluginsBuilder.addAll(licensedPlugins);
+        keepLatestExpiry(expiryByPlugin, licensedPlugins, notAfter.toInstant());
       }
 
-      return licensedPluginsBuilder.build();
+      return ImmutableMap.copyOf(expiryByPlugin);
     } catch (IOException | CertificateException e) {
       errorConsumer.accept(LICENSED_BSL_PLUGINS_UNABLE_TO_VERIFY_MSG);
       logger.atSevere().withCause(e).log("[BSL License] Unable to verify BSL license file");
-      return NO_LICENSED_BSL_PLUGINS;
+      return ImmutableMap.of();
+    }
+  }
+
+  @VisibleForTesting
+  static void keepLatestExpiry(
+      Map<String, Instant> expiryByPlugin, Set<String> plugins, Instant expiry) {
+    for (String plugin : plugins) {
+      expiryByPlugin.merge(plugin, expiry, BinaryOperator.maxBy(Comparator.naturalOrder()));
     }
   }
 
