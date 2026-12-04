@@ -18,6 +18,24 @@
       "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "06e63c2f_f2df8fd7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000000
+      },
+      "writtenOn": "2026-12-04T19:58:27Z",
+      "side": 1,
+      "message": "This isn\u0027t tracked on the Gerrit review issue tracker.",
+      "parentUuid": "f5a8522d_030dbca5",
+      "revId": "4cd3b84247475bfb6aea3102b006f47fafddeec8",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ce0281b_295bd553",
@@ -133,6 +151,30 @@
       "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c899051_b168d265",
+        "filename": "src/main/java/com/gerritforge/gerrit/plugins/bsl/LicenseExpiryMetric.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000000
+      },
+      "writtenOn": "2026-12-04T19:58:27Z",
+      "side": 1,
+      "message": "This isn\u0027t a plugin, but a library used by a plugin.\n\nAdding `Gerrit-ReloadMode: restart` in this project won\u0027t do anything.",
+      "parentUuid": "388c650d_d1535967",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 74
+      },
+      "revId": "4cd3b84247475bfb6aea3102b006f47fafddeec8",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e81e26be_14d85397",
@@ -169,6 +211,30 @@
       "writtenOn": "2026-12-04T15:27:54Z",
       "side": 1,
       "message": "Should this be a `CallbackMetric1` and iclude the plugin name as well?",
+      "range": {
+        "startLine": 185,
+        "startChar": 4,
+        "endLine": 185,
+        "endChar": 26
+      },
+      "revId": "4cd3b84247475bfb6aea3102b006f47fafddeec8",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28fc1128_b2205998",
+        "filename": "src/main/java/com/gerritforge/gerrit/plugins/bsl/LicenseExpiryMetric.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1000000
+      },
+      "writtenOn": "2026-12-04T19:58:27Z",
+      "side": 1,
+      "message": "Isn\u0027t the plugin name already part of the metric\u0027s namespace?",
+      "parentUuid": "993429a9_c93dd052",
       "range": {
         "startLine": 185,
         "startChar": 4,
