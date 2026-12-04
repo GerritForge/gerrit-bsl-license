@@ -1,0 +1,205 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5a8522d_030dbca5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1012541
+      },
+      "writtenOn": "2026-12-04T15:27:54Z",
+      "side": 1,
+      "message": "Do we have a ticket number for this?",
+      "revId": "4cd3b84247475bfb6aea3102b006f47fafddeec8",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ce0281b_295bd553",
+        "filename": "README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1012541
+      },
+      "writtenOn": "2026-12-04T15:27:54Z",
+      "side": 1,
+      "message": "Can you explain the rationale behind this?",
+      "range": {
+        "startLine": 40,
+        "startChar": 52,
+        "endLine": 40,
+        "endChar": 87
+      },
+      "revId": "4cd3b84247475bfb6aea3102b006f47fafddeec8",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03a6ffdd_f66eab47",
+        "filename": "README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1012541
+      },
+      "writtenOn": "2026-12-04T15:27:54Z",
+      "side": 1,
+      "message": "Since we do it once a day we would catch when it expires. At worst, we would have a 24-hour delay in the expiration metric. Or am I missing something?",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 19
+      },
+      "revId": "4cd3b84247475bfb6aea3102b006f47fafddeec8",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fea623c_4134edb5",
+        "filename": "README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1012541
+      },
+      "writtenOn": "2026-12-04T15:27:54Z",
+      "side": 1,
+      "message": "I think this is a general behaviour for any metric exposed by plugins. Not sure if it makes sense mentioning it. Anyway I am not strong about it",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 30
+      },
+      "revId": "4cd3b84247475bfb6aea3102b006f47fafddeec8",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cb29d3c_59ea553b",
+        "filename": "README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1012541
+      },
+      "writtenOn": "2026-12-04T15:27:54Z",
+      "side": 1,
+      "message": "Might be worth linking the documentation explaining what this is",
+      "range": {
+        "startLine": 50,
+        "startChar": 58,
+        "endLine": 50,
+        "endChar": 87
+      },
+      "revId": "4cd3b84247475bfb6aea3102b006f47fafddeec8",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "388c650d_d1535967",
+        "filename": "src/main/java/com/gerritforge/gerrit/plugins/bsl/LicenseExpiryMetric.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1012541
+      },
+      "writtenOn": "2026-12-04T15:27:54Z",
+      "side": 1,
+      "message": "I think we could avoid this by defining `Gerrit-ReloadMode: restart` in the `BUILD`, or am I missing something?",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 74
+      },
+      "revId": "4cd3b84247475bfb6aea3102b006f47fafddeec8",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e81e26be_14d85397",
+        "filename": "src/main/java/com/gerritforge/gerrit/plugins/bsl/LicenseExpiryMetric.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1012541
+      },
+      "writtenOn": "2026-12-04T15:27:54Z",
+      "side": 1,
+      "message": "Can we just leave the metric to 0 instead of deregistering it? It will still be a valid signal.",
+      "range": {
+        "startLine": 155,
+        "startChar": 8,
+        "endLine": 158,
+        "endChar": 37
+      },
+      "revId": "4cd3b84247475bfb6aea3102b006f47fafddeec8",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "993429a9_c93dd052",
+        "filename": "src/main/java/com/gerritforge/gerrit/plugins/bsl/LicenseExpiryMetric.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1012541
+      },
+      "writtenOn": "2026-12-04T15:27:54Z",
+      "side": 1,
+      "message": "Should this be a `CallbackMetric1` and iclude the plugin name as well?",
+      "range": {
+        "startLine": 185,
+        "startChar": 4,
+        "endLine": 185,
+        "endChar": 26
+      },
+      "revId": "4cd3b84247475bfb6aea3102b006f47fafddeec8",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eba29715_e4beb322",
+        "filename": "src/main/java/com/gerritforge/gerrit/plugins/bsl/RefreshLicenseExpiryMetricOnAdminLogin.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1012541
+      },
+      "writtenOn": "2026-12-04T15:27:54Z",
+      "side": 1,
+      "message": "Aa mentioned before. Why do we need this? Can we just export the metric at startup ?",
+      "range": {
+        "startLine": 25,
+        "startChar": 6,
+        "endLine": 25,
+        "endChar": 44
+      },
+      "revId": "4cd3b84247475bfb6aea3102b006f47fafddeec8",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
+    }
+  ]
+}
