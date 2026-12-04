@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4e7e41b8_118a0d8a",
+        "filename": "src/main/java/com/gerritforge/gerrit/plugins/bsl/X509LicenseCheck.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1000000
+      },
+      "writtenOn": "2026-12-04T19:51:22Z",
+      "side": 1,
+      "message": "Why not keep the `NO_LICENSED_BSL_PLUGINS` constant definition and associate it with `ImmutableMap.of()`?",
+      "range": {
+        "startLine": 117,
+        "startChar": 13,
+        "endLine": 117,
+        "endChar": 30
+      },
+      "revId": "10b11ab8a39e46d806275ded43485ef011ffd187",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ffc7deb9_b62cc6d8",
         "filename": "src/main/java/com/gerritforge/gerrit/plugins/bsl/X509LicenseCheck.java",
         "patchSetId": 2
