@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "384d0521_021e24af",
+        "filename": "src/main/java/com/gerritforge/gerrit/plugins/bsl/AdHocPluginHackForLibModule.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000000
+      },
+      "writtenOn": "2026-12-04T21:49:01Z",
+      "side": 1,
+      "message": "This needs to be kept inside the `if (httpModule !\u003d null)` because there is no license check if there is no HTTP module and no UI.",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 41
+      },
+      "revId": "b5543712b2e2d2a9afb817733b535573460fb9b5",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
+    }
+  ]
+}
