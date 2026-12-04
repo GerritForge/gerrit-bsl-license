@@ -59,6 +59,30 @@
       "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d55a208c_d417bd4a",
+        "filename": "README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000000
+      },
+      "writtenOn": "2026-12-04T21:39:03Z",
+      "side": 1,
+      "message": "True, but it shouldn\u0027t be in the metrics section. I will add a follow-up change explaining when the check is happening and why.",
+      "parentUuid": "7ce0281b_295bd553",
+      "range": {
+        "startLine": 40,
+        "startChar": 52,
+        "endLine": 40,
+        "endChar": 87
+      },
+      "revId": "4cd3b84247475bfb6aea3102b006f47fafddeec8",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "03a6ffdd_f66eab47",
@@ -72,6 +96,30 @@
       "writtenOn": "2026-12-04T15:27:54Z",
       "side": 1,
       "message": "Since we do it once a day we would catch when it expires. At worst, we would have a 24-hour delay in the expiration metric. Or am I missing something?",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 19
+      },
+      "revId": "4cd3b84247475bfb6aea3102b006f47fafddeec8",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8acc644b_585d7229",
+        "filename": "README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000000
+      },
+      "writtenOn": "2026-12-04T21:39:03Z",
+      "side": 1,
+      "message": "I\u0027m not sure about the _once a day_ statement, though.",
+      "parentUuid": "03a6ffdd_f66eab47",
       "range": {
         "startLine": 41,
         "startChar": 0,
@@ -105,6 +153,30 @@
       "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "48349d8f_a486a1a9",
+        "filename": "README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000000
+      },
+      "writtenOn": "2026-12-04T21:39:03Z",
+      "side": 1,
+      "message": "Maybe formatted as a note?",
+      "parentUuid": "9fea623c_4134edb5",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 30
+      },
+      "revId": "4cd3b84247475bfb6aea3102b006f47fafddeec8",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9cb29d3c_59ea553b",
@@ -118,6 +190,30 @@
       "writtenOn": "2026-12-04T15:27:54Z",
       "side": 1,
       "message": "Might be worth linking the documentation explaining what this is",
+      "range": {
+        "startLine": 50,
+        "startChar": 58,
+        "endLine": 50,
+        "endChar": 87
+      },
+      "revId": "4cd3b84247475bfb6aea3102b006f47fafddeec8",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "388a0304_19c2f4cc",
+        "filename": "README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000000
+      },
+      "writtenOn": "2026-12-04T21:39:03Z",
+      "side": 1,
+      "message": "The HTTP daemon isn\u0027t very relevant. Let me amend the sentence to exclude it.",
+      "parentUuid": "9cb29d3c_59ea553b",
       "range": {
         "startLine": 50,
         "startChar": 58,
@@ -235,6 +331,30 @@
       "side": 1,
       "message": "Isn\u0027t the plugin name already part of the metric\u0027s namespace?",
       "parentUuid": "993429a9_c93dd052",
+      "range": {
+        "startLine": 185,
+        "startChar": 4,
+        "endLine": 185,
+        "endChar": 26
+      },
+      "revId": "4cd3b84247475bfb6aea3102b006f47fafddeec8",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78a57dae_a720fa92",
+        "filename": "src/main/java/com/gerritforge/gerrit/plugins/bsl/LicenseExpiryMetric.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1000000
+      },
+      "writtenOn": "2026-12-04T21:39:03Z",
+      "side": 1,
+      "message": "Yes, there is no need to add the plugin name twice.\nSee for example the metrics associated with two plugins:\n```\nplugins_cached_refdb_bsl_license_days_to_expiry\nplugins_pull_replication_bsl_license_days_to_expiry\n```",
+      "parentUuid": "28fc1128_b2205998",
       "range": {
         "startLine": 185,
         "startChar": 4,
