@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffc7deb9_b62cc6d8",
+        "filename": "src/main/java/com/gerritforge/gerrit/plugins/bsl/X509LicenseCheck.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1012541
+      },
+      "writtenOn": "2026-12-04T10:58:04Z",
+      "side": 1,
+      "message": "nit: `notAter` is converted multiple times to `Instant`. Consider doing it once",
+      "range": {
+        "startLine": 191,
+        "startChar": 58,
+        "endLine": 191,
+        "endChar": 78
+      },
+      "revId": "10b11ab8a39e46d806275ded43485ef011ffd187",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7c0055b_b41df84c",
+        "filename": "src/test/java/com/gerritforge/gerrit/plugins/bsl/X509LicenseCheckTest.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1012541
+      },
+      "writtenOn": "2026-12-04T10:58:04Z",
+      "side": 1,
+      "message": "What about testing the merge this way:\n\n```\n  CharSequence original \u003d X509_LICENSE_FILE_CERTIFICATE_FOR_GERRIT_BSL_LICENSE;\n  CharSequence renewal \u003d X509_LICENSE_FILE_CERTIFICATE_FOR_GERRIT_BSL_LICENSE_RENEWAL;\n  Instant renewalExpiry \u003d notAfter(renewal);\n  assertThat(renewalExpiry).isGreaterThan(notAfter(original));\n\n  for (List\u003cCharSequence\u003e bundle :\n      List.of(List.of(original, renewal), List.of(renewal, original))) {\n    List\u003cString\u003e errors \u003d new ArrayList\u003c\u003e();\n    Map\u003cString, Instant\u003e expiry \u003d\n        new X509LicenseCheck(\n                bslLicensePath(bundle.toArray(CharSequence[]::new)),\n                () -\u003e \"http://localhost/\",\n                () -\u003e INSTANT_WITHIN_X509_VALIDITY_PERIOD,\n                errors::add)\n            .licenseExpiryByPlugin();\n\n    assertThat(errors).isEmpty();\n    assertThat(expiry).containsExactly(BSL_PLUGIN_NAME, renewalExpiry);\n```\n\nThis way you won\u0027t need to expose the private `keepLatestExpiry` method",
+      "range": {
+        "startLine": 206,
+        "startChar": 0,
+        "endLine": 219,
+        "endChar": 51
+      },
+      "revId": "10b11ab8a39e46d806275ded43485ef011ffd187",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
+    }
+  ]
+}
