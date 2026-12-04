@@ -130,6 +130,30 @@
       "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f64911d_03ed8a7c",
+        "filename": "README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000000
+      },
+      "writtenOn": "2026-12-04T21:51:22Z",
+      "side": 1,
+      "message": "Yes, the once-a-day is implemented in the license module itself.",
+      "parentUuid": "8acc644b_585d7229",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 19
+      },
+      "revId": "4cd3b84247475bfb6aea3102b006f47fafddeec8",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9fea623c_4134edb5",
