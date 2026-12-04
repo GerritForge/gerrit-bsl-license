@@ -22,6 +22,30 @@
       },
       "revId": "b5543712b2e2d2a9afb817733b535573460fb9b5",
       "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5aae6635_99d42450",
+        "filename": "src/main/java/com/gerritforge/gerrit/plugins/bsl/AdHocPluginHackForLibModule.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000000
+      },
+      "writtenOn": "2026-12-04T21:53:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "384d0521_021e24af",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 41
+      },
+      "revId": "b5543712b2e2d2a9afb817733b535573460fb9b5",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
     }
   ]
 }
