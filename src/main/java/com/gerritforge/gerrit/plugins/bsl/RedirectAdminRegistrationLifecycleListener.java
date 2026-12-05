@@ -31,7 +31,9 @@ public class RedirectAdminRegistrationLifecycleListener implements LifecycleList
   /**
    * Returns the module to install from the lib module's sys module.
    *
-   * @param libModuleName name of the component to show on the licensing page
+   * @param libModuleName name of the component to show on the licensing page and to name its
+   *     license expiry metric with; it must differ from the name of any plugin and consist only of
+   *     letters, digits, dashes and underscores
    */
   public static Module sysModule(String libModuleName) {
     return new LifecycleModule() {
@@ -60,6 +62,9 @@ public class RedirectAdminRegistrationLifecycleListener implements LifecycleList
     // method
     // ensure that the web injector has been already created and is available to use.
     adHocPluginHack.injectMembers();
+    if (adHocPluginHack.licenseExpiryMetric != null) {
+      adHocPluginHack.licenseExpiryMetric.start();
+    }
 
     // Gerrit HTTP listen could be disabled with container.daemonOpt = --disable-httpd
     // therefore ensure that the HTTP server is available for being able to add a new
@@ -73,6 +78,10 @@ public class RedirectAdminRegistrationLifecycleListener implements LifecycleList
   @Override
   public void stop() {
     // Lib modules cannot be unloaded; stop() only runs at server shutdown, when the
-    // DynamicSet is discarded anyway.
+    // DynamicSet is discarded anyway, hence the web login listeners are not removed from it.
+    // The metric is missing when start() has failed.
+    if (adHocPluginHack.licenseExpiryMetric != null) {
+      adHocPluginHack.licenseExpiryMetric.stop();
+    }
   }
 }

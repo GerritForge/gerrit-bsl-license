@@ -21,7 +21,13 @@ public class HttpModule extends AbstractModule {
   @Override
   protected void configure() {
     configureRedirectOnLogin();
+    configureLicenseExpiryMetric();
     install(X509LicenseCheck.module());
+  }
+
+  @VisibleForTesting
+  protected void configureLicenseExpiryMetric() {
+    install(LicenseExpiryMetric.module());
   }
 
   @VisibleForTesting
