@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cac236c_cdf526ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000000
+      },
+      "writtenOn": "2026-12-05T01:28:06Z",
+      "side": 1,
+      "message": "I believe this implementation is way too complex and goes too far compared to what we wanted to achieve.\n\nSee a simplified version of the metrics, taken by reducing your code to the bare minimum, merged from stable-3.13 up to master.",
+      "revId": "e9724d3a8f79586e0ae8582a7db7070195f612db",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "18fad79d_9844eddd",
