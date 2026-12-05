@@ -31,7 +31,9 @@ import java.io.IOException;
 import java.net.URI;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
+import java.time.Instant;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Set;
 import java.util.Spliterator;
 import java.util.Spliterators;
@@ -54,17 +56,20 @@ public class RedirectAdminsToBslUrl implements WebLoginListener {
   private final String canonicalWebUrl;
   private final PluginSetContext<WebLoginListener> pluginsWebLoginListeners;
   private final LicenseCheck licenseCheck;
+  private final LicenseExpiryMetric licenseExpiryMetric;
 
   @Inject
   RedirectAdminsToBslUrl(
       PermissionBackend permissionBackend,
       @CanonicalWebUrl String canonicalWebUrl,
       PluginSetContext<WebLoginListener> pluginsWebLoginListeners,
-      LicenseCheck licenseCheck) {
+      LicenseCheck licenseCheck,
+      LicenseExpiryMetric licenseExpiryMetric) {
     this.permissionBackend = permissionBackend;
     this.canonicalWebUrl = canonicalWebUrl;
     this.pluginsWebLoginListeners = pluginsWebLoginListeners;
     this.licenseCheck = licenseCheck;
+    this.licenseExpiryMetric = licenseExpiryMetric;
   }
 
   @Override
@@ -73,7 +78,9 @@ public class RedirectAdminsToBslUrl implements WebLoginListener {
     if (isLoginRedirect(response)
         && permissionBackend.user(user).testOrFalse(ADMINISTRATE_SERVER)
         && needsBslRedirection(request)) {
-      Set<String> licensedPlugins = licenseCheck.pluginsWithValidLicense();
+      Map<String, Instant> stringInstantMap = licenseCheck.licenseExpiryByPlugin();
+      licenseExpiryMetric.update(stringInstantMap);
+      Set<String> licensedPlugins = stringInstantMap.keySet();
       Set<String> pluginsWithWebLoginFilters = allPluginsBslRedirects();
       Set<String> unlicensedPlugins = Sets.difference(pluginsWithWebLoginFilters, licensedPlugins);
       if (unlicensedPlugins.isEmpty()) {
@@ -117,7 +124,7 @@ public class RedirectAdminsToBslUrl implements WebLoginListener {
     return pluginContext.get().getClass().getName().equals(REDIRECT_ADMINS_TO_BSL_CLASS_NAME);
   }
 
-  private static boolean isLoginRedirect(HttpServletResponse response) {
+  static boolean isLoginRedirect(HttpServletResponse response) {
     int responseStatus = response.getStatus();
     return responseStatus == SC_MOVED_TEMPORARILY || responseStatus == SC_MOVED_PERMANENTLY;
   }

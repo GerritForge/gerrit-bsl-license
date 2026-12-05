@@ -11,9 +11,12 @@
 
 package com.gerritforge.gerrit.plugins.bsl;
 
+import com.google.gerrit.extensions.annotations.PluginName;
 import com.google.gerrit.extensions.registration.DynamicSet;
 import com.google.gerrit.httpd.WebLoginListener;
+import com.google.gerrit.metrics.MetricMaker;
 import com.google.gerrit.server.plugins.PluginGuiceEnvironment;
+import com.google.inject.Binder;
 import com.google.inject.Inject;
 import com.google.inject.Injector;
 import com.google.inject.Key;
@@ -21,6 +24,7 @@ import com.google.inject.Module;
 import com.google.inject.Singleton;
 import com.google.inject.TypeLiteral;
 import com.google.inject.name.Named;
+import java.time.Instant;
 
 /**
  * Provide access to DynamicSet<WebloginListener> without having direct access to the WebInjector
@@ -45,24 +49,46 @@ public class AdHocPluginHackForLibModule {
   public final String pluginName;
   public DynamicSet<WebLoginListener> webLoginListeners;
   public RedirectAdminsToBslUrl redirectAdminsToBslUrl;
+  LicenseExpiryMetric licenseExpiryMetric;
 
   private final Injector injector;
   private final PluginGuiceEnvironment pluginGuiceEnvironment;
+  private final MetricMaker metricMaker;
 
   @Inject
   AdHocPluginHackForLibModule(
       Injector injector,
       PluginGuiceEnvironment pluginGuiceEnvironment,
+      MetricMaker metricMaker,
       @Named(PLUGIN_NAME) String pluginName) {
     this.injector = injector;
     this.pluginGuiceEnvironment = pluginGuiceEnvironment;
+    this.metricMaker = metricMaker;
     this.pluginName = pluginName;
   }
 
   public void injectMembers() {
     Module httpModule = pluginGuiceEnvironment.getHttpModule();
     if (httpModule != null) {
-      Injector webInjector = injector.createChildInjector(httpModule, X509LicenseCheck.module());
+      // The license check bindings are kept in a child injector because Gerrit copies the bindings
+      // of its sys injector to all the plugins, where they would clash with the ones of the BSL
+      // plugins.
+      Injector licenseInjector = injector.createChildInjector(X509LicenseCheck.module());
+      licenseExpiryMetric =
+          LicenseExpiryMetric.forLibModule(
+              metricMaker,
+              pluginName,
+              licenseInjector.getProvider(Key.get(Instant.class, InstantNow.class)));
+      Injector webInjector =
+          licenseInjector.createChildInjector(
+              httpModule,
+              new Module() {
+                @Override
+                public void configure(Binder binder) {
+                  binder.bind(String.class).annotatedWith(PluginName.class).toInstance(pluginName);
+                  binder.bind(LicenseExpiryMetric.class).toInstance(licenseExpiryMetric);
+                }
+              });
       webLoginListeners =
           webInjector.getInstance(Key.get(new TypeLiteral<DynamicSet<WebLoginListener>>() {}));
       redirectAdminsToBslUrl = webInjector.getInstance(RedirectAdminsToBslUrl.class);

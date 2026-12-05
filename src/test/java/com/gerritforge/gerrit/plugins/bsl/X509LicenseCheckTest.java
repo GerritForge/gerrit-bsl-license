@@ -21,11 +21,19 @@ import static com.gerritforge.gerrit.plugins.bsl.X509TestCertificatesFixture.X50
 import static com.gerritforge.gerrit.plugins.bsl.X509TestCertificatesFixture.X509_LICENSE_FILE_CERTIFICATE_SIGNED_BY_ANOTHER_CA;
 import static com.google.common.truth.Truth.assertThat;
 
+import java.io.ByteArrayInputStream;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.security.cert.CertificateException;
+import java.security.cert.CertificateFactory;
+import java.security.cert.X509Certificate;
+import java.time.Instant;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import org.junit.Rule;
 import org.junit.Test;
@@ -45,7 +53,8 @@ public class X509LicenseCheckTest {
                 () -> "http://localhost/",
                 () -> INSTANT_WITHIN_X509_VALIDITY_PERIOD,
                 errors::append)
-            .pluginsWithValidLicense();
+            .licenseExpiryByPlugin()
+            .keySet();
     assertThat(plugins).containsExactly(BSL_PLUGIN_NAME);
     assertThat(errors.toString()).isEmpty();
   }
@@ -60,7 +69,8 @@ public class X509LicenseCheckTest {
                 () -> "http://wrong-hostname/",
                 () -> INSTANT_WITHIN_X509_VALIDITY_PERIOD,
                 errors::append)
-            .pluginsWithValidLicense();
+            .licenseExpiryByPlugin()
+            .keySet();
     assertThat(plugins).isEmpty();
     assertThat(errors.toString())
         .isEqualTo(X509LicenseCheck.LICENSED_BSL_PLUGINS_NOT_MATCHING_CERT_CN_MSG);
@@ -77,7 +87,8 @@ public class X509LicenseCheckTest {
                 () -> null,
                 () -> INSTANT_WITHIN_X509_VALIDITY_PERIOD,
                 errors::append)
-            .pluginsWithValidLicense();
+            .licenseExpiryByPlugin()
+            .keySet();
     assertThat(plugins).isEmpty();
     assertThat(errors.toString())
         .isEqualTo(X509LicenseCheck.LICENSED_BSL_PLUGINS_EMPTY_CANONICAL_WEB_URL);
@@ -95,7 +106,8 @@ public class X509LicenseCheckTest {
                 () -> "http://localhost/",
                 () -> INSTANT_WITHIN_X509_VALIDITY_PERIOD,
                 errors::append)
-            .pluginsWithValidLicense();
+            .licenseExpiryByPlugin()
+            .keySet();
     assertThat(plugins).containsExactly(BSL_PLUGIN_NAME, BSL_PLUGIN_NAME_OTHER);
     assertThat(errors.toString()).isEmpty();
   }
@@ -110,7 +122,8 @@ public class X509LicenseCheckTest {
                 () -> "http://localhost/",
                 () -> INSTANT_AFTER_X509_VALIDITY_PERIOD,
                 errors::append)
-            .pluginsWithValidLicense();
+            .licenseExpiryByPlugin()
+            .keySet();
     assertThat(plugins).isEmpty();
     assertThat(errors.toString())
         .isEqualTo(X509LicenseCheck.LICENSED_BSL_PLUGINS_OUTSIDE_VALIDITY_PERIOD_MSG);
@@ -129,7 +142,8 @@ public class X509LicenseCheckTest {
                 () -> "http://localhost/",
                 () -> INSTANT_WITHIN_X509_VALIDITY_PERIOD,
                 errors::add)
-            .pluginsWithValidLicense();
+            .licenseExpiryByPlugin()
+            .keySet();
     assertThat(plugins).containsExactly(BSL_PLUGIN_NAME);
     assertThat(errors)
         .containsExactly(
@@ -147,10 +161,79 @@ public class X509LicenseCheckTest {
                 () -> "http://localhost/",
                 () -> INSTANT_WITHIN_X509_VALIDITY_PERIOD,
                 errors::append)
-            .pluginsWithValidLicense();
+            .licenseExpiryByPlugin()
+            .keySet();
     assertThat(plugins).isEmpty();
     assertThat(errors.toString())
         .isEqualTo(X509LicenseCheck.LICENSED_BSL_PLUGINS_CERT_NOT_VALID_MSG);
+  }
+
+  @Test
+  public void licenseExpiry_validIssuedByTrustAnchor() throws Exception {
+    List<String> errors = new ArrayList<>();
+
+    Map<String, Instant> expiry =
+        new X509LicenseCheck(
+                bslLicensePath(
+                    X509_LICENSE_FILE_CERTIFICATE_FOR_GERRIT_BSL_LICENSE,
+                    X509_LICENSE_FILE_CERTIFICATE_FOR_ANOTHER_PLUGIN),
+                () -> "http://localhost/",
+                () -> INSTANT_WITHIN_X509_VALIDITY_PERIOD,
+                errors::add)
+            .licenseExpiryByPlugin();
+    assertThat(expiry)
+        .containsExactly(
+            BSL_PLUGIN_NAME,
+            notAfter(X509_LICENSE_FILE_CERTIFICATE_FOR_GERRIT_BSL_LICENSE),
+            BSL_PLUGIN_NAME_OTHER,
+            notAfter(X509_LICENSE_FILE_CERTIFICATE_FOR_ANOTHER_PLUGIN));
+    assertThat(expiry.get(BSL_PLUGIN_NAME)).isGreaterThan(INSTANT_WITHIN_X509_VALIDITY_PERIOD);
+    assertThat(errors).isEmpty();
+  }
+
+  @Test
+  public void licenseExpiry_onlyOfValidCertificates() throws Exception {
+    Map<String, Instant> expiry =
+        new X509LicenseCheck(
+                bslLicensePath(
+                    X509_LICENSE_FILE_CERTIFICATE_SIGNED_BY_ANOTHER_CA,
+                    X509_LICENSE_FILE_CERTIFICATE_FOR_ANOTHER_HOST,
+                    X509_LICENSE_FILE_CERTIFICATE_FOR_GERRIT_BSL_LICENSE),
+                () -> "http://localhost/",
+                () -> INSTANT_WITHIN_X509_VALIDITY_PERIOD,
+                e -> {})
+            .licenseExpiryByPlugin();
+    assertThat(expiry)
+        .containsExactly(
+            BSL_PLUGIN_NAME, notAfter(X509_LICENSE_FILE_CERTIFICATE_FOR_GERRIT_BSL_LICENSE));
+  }
+
+  @Test
+  public void licenseExpiry_latestOfTheLicensesOfThePluginIsKept() {
+    Instant earlier = INSTANT_WITHIN_X509_VALIDITY_PERIOD;
+    Instant later = INSTANT_AFTER_X509_VALIDITY_PERIOD;
+    Map<String, Instant> earlierFirst = new HashMap<>();
+    Map<String, Instant> laterFirst = new HashMap<>();
+
+    X509LicenseCheck.keepLatestExpiry(earlierFirst, Set.of(BSL_PLUGIN_NAME), earlier);
+    X509LicenseCheck.keepLatestExpiry(
+        earlierFirst, Set.of(BSL_PLUGIN_NAME, BSL_PLUGIN_NAME_OTHER), later);
+    X509LicenseCheck.keepLatestExpiry(
+        laterFirst, Set.of(BSL_PLUGIN_NAME, BSL_PLUGIN_NAME_OTHER), later);
+    X509LicenseCheck.keepLatestExpiry(laterFirst, Set.of(BSL_PLUGIN_NAME), earlier);
+
+    assertThat(earlierFirst).containsExactly(BSL_PLUGIN_NAME, later, BSL_PLUGIN_NAME_OTHER, later);
+    assertThat(laterFirst).isEqualTo(earlierFirst);
+  }
+
+  private static Instant notAfter(CharSequence certificate) throws CertificateException {
+    return ((X509Certificate)
+            CertificateFactory.getInstance("X.509")
+                .generateCertificate(
+                    new ByteArrayInputStream(
+                        certificate.toString().getBytes(StandardCharsets.UTF_8))))
+        .getNotAfter()
+        .toInstant();
   }
 
   private Path bslLicensePath(CharSequence... licenseCerts) throws IOException {
