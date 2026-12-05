@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18fad79d_9844eddd",
+        "filename": "src/main/java/com/gerritforge/gerrit/plugins/bsl/LicenseExpiryMetric.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000000
+      },
+      "writtenOn": "2026-12-05T00:43:38Z",
+      "side": 1,
+      "message": "I am not sure we want to implement the refresh just yet.\nThe license is checked upon login; we want to emit a metric update *at that time* and not every day.",
+      "revId": "e9724d3a8f79586e0ae8582a7db7070195f612db",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f942e8bc_a6cca1d4",
+        "filename": "src/main/java/com/gerritforge/gerrit/plugins/bsl/LicenseExpiryMetric.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000000
+      },
+      "writtenOn": "2026-12-05T00:43:38Z",
+      "side": 1,
+      "message": "Can we just implement a retry in case the metric already exists?\nHow do we know that 1 minute is enough?",
+      "range": {
+        "startLine": 57,
+        "startChar": 2,
+        "endLine": 57,
+        "endChar": 68
+      },
+      "revId": "e9724d3a8f79586e0ae8582a7db7070195f612db",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a732bd9_29ae9625",
+        "filename": "src/main/java/com/gerritforge/gerrit/plugins/bsl/LicenseExpiryMetric.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000000
+      },
+      "writtenOn": "2026-12-05T00:43:38Z",
+      "side": 1,
+      "message": "I am not sure the refresh belongs to this change.",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 62
+      },
+      "revId": "e9724d3a8f79586e0ae8582a7db7070195f612db",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba46a079_a14bf15e",
+        "filename": "src/main/java/com/gerritforge/gerrit/plugins/bsl/LicenseExpiryMetric.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1000000
+      },
+      "writtenOn": "2026-12-05T00:43:38Z",
+      "side": 1,
+      "message": "There is confusion between `refresh()` and `register()` here.\n\nWe want to *register* the metric here and just update its value every time that an admin user login is redirected.",
+      "range": {
+        "startLine": 154,
+        "startChar": 8,
+        "endLine": 154,
+        "endChar": 18
+      },
+      "revId": "e9724d3a8f79586e0ae8582a7db7070195f612db",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e3f9fd2_e851bd6f",
+        "filename": "src/main/java/com/gerritforge/gerrit/plugins/bsl/RefreshLicenseExpiryMetricOnAdminLogin.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000000
+      },
+      "writtenOn": "2026-12-05T00:43:38Z",
+      "side": 1,
+      "message": "We already have a `WebLoginListener` which is `RedirectAdminsToBslUrl`. Just inject the `LicenseExpiryMetrics` and update its value when the license check results are available.",
+      "range": {
+        "startLine": 25,
+        "startChar": 6,
+        "endLine": 25,
+        "endChar": 44
+      },
+      "revId": "e9724d3a8f79586e0ae8582a7db7070195f612db",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
+    }
+  ]
+}
