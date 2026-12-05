@@ -73,7 +73,7 @@ public class RedirectAdminsToBslUrl implements WebLoginListener {
     if (isLoginRedirect(response)
         && permissionBackend.user(user).testOrFalse(ADMINISTRATE_SERVER)
         && needsBslRedirection(request)) {
-      Set<String> licensedPlugins = licenseCheck.pluginsWithValidLicense();
+      Set<String> licensedPlugins = licenseCheck.licenseExpiryByPlugin().keySet();
       Set<String> pluginsWithWebLoginFilters = allPluginsBslRedirects();
       Set<String> unlicensedPlugins = Sets.difference(pluginsWithWebLoginFilters, licensedPlugins);
       if (unlicensedPlugins.isEmpty()) {
